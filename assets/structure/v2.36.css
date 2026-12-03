@@ -1,0 +1,331 @@
+body.theme-standalone {
+  color: var(--foreground) !important;
+  background: var(--skin-wash) fixed,
+    var(--skin-wallpaper, none) var(--skin-focus-x) var(--skin-focus-y) / cover no-repeat fixed,
+    var(--skin-base) !important;
+}
+
+body.theme-standalone:has(> [data-antigravity-skin-wallpaper]:not([hidden])) {
+  isolation: isolate;
+}
+
+[data-antigravity-skin-wallpaper] {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+[data-antigravity-skin-wallpaper][hidden],
+body:has([data-browser-hole]:not([data-browser-hole="false"])) > [data-antigravity-skin-wallpaper] {
+  display: none !important;
+}
+
+[data-antigravity-skin-wallpaper] > :is(img, video, iframe) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+[data-antigravity-skin-wallpaper]::after {
+  position: absolute;
+  inset: 0;
+  background: var(--skin-wash);
+  content: "";
+}
+
+body.theme-standalone:has([data-browser-hole]:not([data-browser-hole="false"])) {
+  background: transparent !important;
+}
+
+body.theme-standalone:not(:has([data-browser-hole]:not([data-browser-hole="false"]))) #root :is(
+  .agy-shell, .agy-inset-shell, .agy-sheet
+),
+body.theme-standalone:not(:has([data-browser-hole]:not([data-browser-hole="false"])))
+  #root .agy-sheet .browser-hole-opaque > .flex-1.min-h-0:has(
+    [data-testid="conversation-view"], [data-testid="agent-input-box"]
+  ) {
+  background-color: transparent !important;
+}
+
+body.theme-standalone:not(:has([data-browser-hole]:not([data-browser-hole="false"]))) #root
+  :is(.bg-background, .bg-editor):has(> [data-testid="overview-panel-host"], > [data-testid="conversation-view"]
+) {
+  background-color: transparent;
+}
+
+/* 消除动态/静态壁纸下对话区底部与输入框外层的原生渐变横条与不透明停靠底板 */
+body.theme-standalone:not(:has([data-browser-hole]:not([data-browser-hole="false"]))) #root
+  div:has(> [data-testid="agent-input-box"]) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+body.theme-standalone:not(:has([data-browser-hole]:not([data-browser-hole="false"]))) #root
+  div:has(> [data-testid="agent-input-box"])::before,
+body.theme-standalone:not(:has([data-browser-hole]:not([data-browser-hole="false"]))) #root
+  div:has(> [data-testid="agent-input-box"])::after {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+body.theme-standalone:not(:has([data-browser-hole]:not([data-browser-hole="false"])))
+  [data-testid="conversation-view"]
+  .absolute.bottom-0.pointer-events-none:is(.inset-x-4, .left-4)[style*="linear-gradient(to top, var(--background), transparent)"] {
+  background-image: none !important;
+}
+
+body.theme-standalone :is([data-testid="title-menu-bar"],
+  [role="navigation"][aria-label="Sidebar"], [data-testid="settings-sidebar"]) {
+  background-color: var(--skin-shell);
+}
+
+body.theme-standalone [role="navigation"][aria-label="Sidebar"] {
+  border-inline-end: 1px solid color-mix(in srgb, var(--skin-shell-border) 55%, transparent);
+  border-radius: 0 14px 14px 0;
+}
+
+/* 左侧侧边栏（含底部 Settings 区）与顶栏通透毛玻璃：让动态壁纸从左到右连贯透出 */
+body.theme-standalone:not(:has([data-browser-hole]:not([data-browser-hole="false"]))) #root :is(
+  div:has(> [role="navigation"][aria-label="Sidebar"]),
+  div:has(> div > [role="navigation"][aria-label="Sidebar"])
+) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+body.theme-standalone:not(:has([data-browser-hole]:not([data-browser-hole="false"]))) :is(
+  [data-testid="window-titlebar"],
+  header:has([data-testid="title-menu-bar"]),
+  div:has([data-testid="title-menu-bar"]):not(:has([role="navigation"][aria-label="Sidebar"])):not(:has([data-testid="conversation-view"])),
+  [role="navigation"][aria-label="Sidebar"]
+) {
+  background-color: color-mix(in srgb, var(--skin-shell) 84%, transparent) !important;
+  backdrop-filter: blur(14px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(130%) !important;
+}
+
+/* 顶部标题栏内部菜单条与右上角窗口按钮去重底色，让整条顶栏玻璃贯通无断层 */
+body.theme-standalone:not(:has([data-browser-hole]:not([data-browser-hole="false"]))) :is(
+  [data-testid="title-menu-bar"],
+  [data-testid="window-controls"]
+) {
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.theme-standalone:not(:has([data-browser-hole]:not([data-browser-hole="false"])))
+  div:has([data-testid="title-menu-bar"]):not(:has([role="navigation"][aria-label="Sidebar"])):not(:has([data-testid="conversation-view"])) {
+  border-bottom: 1px solid color-mix(in srgb, var(--skin-shell-border) 42%, transparent);
+}
+
+/* 清除侧栏内部（含底部 Settings 栏与滚动渐变遮罩）多余的实心底色，保留按钮与选中态 */
+body.theme-standalone:not(:has([data-browser-hole]:not([data-browser-hole="false"])))
+  [role="navigation"][aria-label="Sidebar"] :is(
+    .bg-sidebar,
+    div[class*="bg-sidebar"],
+    [data-testid="sidebar-footer"],
+    [data-testid="conversation-list-sidebar"],
+    [class*="bg-background"],
+    [class*="bg-gradient-to-t"],
+    [class*="bg-gradient-to-b"],
+    [class*="from-sidebar"],
+    [class*="from-background"],
+    [style*="linear-gradient"]
+  ):not([data-testid="new-conversation-button"]):not([data-testid="conversation-row-sidebar"]):not([class*="bg-sidebar-secondary"]) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+body.theme-standalone:not(:has([data-browser-hole]:not([data-browser-hole="false"])))
+  [role="navigation"][aria-label="Sidebar"] :is(
+    [data-testid="new-conversation-button"],
+    .bg-sidebar-secondary
+  ) {
+  background-color: color-mix(in srgb, var(--sidebar-secondary) 52%, transparent) !important;
+}
+
+body.theme-standalone:not(:has([data-browser-hole]:not([data-browser-hole="false"])))
+  [role="navigation"][aria-label="Sidebar"] :is(
+    [data-testid="sidebar-footer"],
+    [data-testid="conversation-list-sidebar"]
+  ) {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+body.theme-standalone:not(:has([data-browser-hole]:not([data-browser-hole="false"])))
+  [role="navigation"][aria-label="Sidebar"] :is(
+    [class*="after:bg-gradient-to-b"],
+    [class*="after:bg-gradient-to-t"],
+    [class*="after:from-sidebar"],
+    [class*="after:from-background"]
+  )::after {
+  display: none !important;
+  background-image: none !important;
+}
+
+/* 用户消息外层整行透明（消除左侧大片空底），只保留右侧实际气泡做半透毛玻璃 */
+body.theme-standalone [data-testid="conversation-view"] [data-testid="user-input-step"] {
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.theme-standalone [data-testid="conversation-view"] [data-testid="user-input-step"] [class*="bg-card-border"] {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+body.theme-standalone [data-testid="conversation-view"] [data-testid="user-input-step"]
+  :is(
+    [class*="bg-card-border"] > [class~="bg-card"],
+    [data-testid="lifted-context-menu-trigger"] > .bg-card,
+    .bg-card:not(:has(.bg-card))
+  ):not(:has(> img)):not(:has(img[alt*="User uploaded media" i])) {
+  background-color: var(--skin-message) !important;
+  backdrop-filter: blur(12px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(135%) !important;
+  border: 1px solid color-mix(in srgb, var(--skin-shell-border) 60%, transparent) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 16%, transparent),
+    0 10px 26px -12px rgb(0 0 0 / .32) !important;
+}
+
+/* AI 回复正文：基础态上下 0 内边距 + 无 border + 纯 inset 玻璃边（内容高度 0px 时整块为 0px，绝不在 Working 上方撑出空横条） */
+body.theme-standalone [data-testid="conversation-view"] [data-testid="agent-response"] {
+  background-color: var(--skin-message) !important;
+  backdrop-filter: blur(12px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(135%) !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  padding: 0 16px !important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--skin-shell-border) 55%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 14%, transparent) !important;
+}
+
+/* 只有出现真正可见的正文/文件变更卡/Artifact 卡片时，才补上上下 12px 呼吸内边距与外投影 */
+body.theme-standalone [data-testid="conversation-view"] [data-testid="agent-response"]:has(
+  [data-testid="planner-response-text"],
+  [data-testid="trajectory-file-changes"],
+  .artifact-card,
+  [class*="artifact-card"]
+) {
+  padding: 12px 16px !important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--skin-shell-border) 55%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 14%, transparent),
+    0 14px 32px -14px rgb(0 0 0 / .34) !important;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 160px;
+}
+
+/* 侧栏长列表视口裁剪优化 */
+body.theme-standalone [data-testid="conversation-row-sidebar"] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 36px;
+}
+
+/* Working / Thinking 与卡片下方操作条：自适应主题底色柔影，浅色深色均保持可读 */
+body.theme-standalone [data-testid="conversation-view"] [data-testid="agent-loading"] {
+  text-shadow: 0 1px 4px color-mix(in srgb, var(--skin-base) 75%, transparent);
+}
+
+body.theme-standalone [data-testid="conversation-view"]
+  div:has(> button[aria-label="Good response"], > * button[aria-label="Good response"]):not([data-testid="agent-response"]):not(:has([data-testid="agent-response"])) {
+  text-shadow: 0 1px 4px color-mix(in srgb, var(--skin-base) 75%, transparent);
+  filter: drop-shadow(0 1px 3px color-mix(in srgb, var(--skin-base) 58%, transparent));
+}
+
+/* 对话内代码块：保持 72% 稍厚半透底，保证长看代码清晰不累眼 */
+body.theme-standalone [data-testid="conversation-view"] pre {
+  background-color: color-mix(in srgb, var(--skin-base) 72%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--skin-shell-border) 55%, transparent) !important;
+  border-radius: 10px !important;
+}
+
+/* 下拉菜单 / 右键菜单 / 弹窗：统一烟熏毛玻璃材质（跳过空菜单壳） */
+body.theme-standalone:not(:has([data-browser-hole]:not([data-browser-hole="false"]))) :is(
+  [role="menu"]:not(:empty),
+  [role="listbox"]:not(:empty),
+  [role="dialog"],
+  [role="alertdialog"],
+  [data-radix-popper-content-wrapper] > [role]:not(:empty)
+) {
+  background-color: var(--skin-popover) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  border-color: color-mix(in srgb, var(--skin-shell-border) 62%, transparent) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 16%, transparent),
+    0 20px 44px -16px rgb(0 0 0 / .42) !important;
+}
+
+body.theme-standalone [data-testid="home-greeting"] {
+  text-shadow: 0 0 12px var(--skin-base), 0 0 4px var(--skin-base);
+}
+
+/* 底部输入岛：单层悬浮毛玻璃 + 零布局占位的纯 inset 玻璃高光边 */
+body.theme-standalone [data-testid="agent-input-box"] {
+  --card: var(--skin-glass);
+  --color-card: var(--card);
+  --color-border: color-mix(in srgb, var(--card-border) 65%, transparent);
+  --onyx-frame: var(--skin-composer);
+  --onyx-raised: var(--card);
+}
+
+body.theme-standalone [data-testid="agent-input-box"] > .rounded-2xl {
+  backdrop-filter: blur(16px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--skin-shell-border) 62%, color-mix(in srgb, #ffffff 18%, transparent)),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 20%, transparent),
+    0 16px 36px -14px rgb(0 0 0 / .42) !important;
+}
+
+body.theme-standalone [data-testid="agent-input-box"]:focus-within > .rounded-2xl {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--skin-accent) 55%, color-mix(in srgb, #ffffff 22%, transparent)),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 24%, transparent),
+    0 18px 40px -14px rgb(0 0 0 / .46) !important;
+}
+
+body.theme-standalone [data-testid="agent-input-box"] > .rounded-2xl .bg-card:not([data-mention-menu]) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.theme-standalone [data-testid="agent-input-box"]:focus-within {
+  --color-border: var(--skin-accent);
+}
+
+body.theme-standalone [data-testid="onboarding-brand-glow"] {
+  opacity: .18;
+}
+
+body.theme-standalone .onboarding-shell .entrance-footer:has(a[href], button:not(:disabled)) {
+  background: var(--skin-glass);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 18px 24px;
+  backdrop-filter: blur(16px);
+}
+
+@media (max-width: 960px), (max-aspect-ratio: 4/3) {
+  body.theme-standalone {
+    --skin-focus-x: var(--skin-narrow-focus-x);
+    --skin-wash: linear-gradient(90deg,
+      color-mix(in srgb, var(--skin-base) 65%, transparent),
+      color-mix(in srgb, var(--skin-base) 28%, transparent));
+  }
+}

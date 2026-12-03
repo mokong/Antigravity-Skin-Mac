@@ -1,0 +1,35 @@
+#!/bin/sh
+# agy-skin —— 引擎的轻客户端，引擎没起就先拉起来
+set -eu
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+DATA="${ANTIGRAVITY_SKIN_DATA:-$HOME/Library/Application Support/AntigravitySkin}"
+SOCK="$DATA/engine.sock"
+
+start_engine() {
+  mkdir -p "$DATA"
+  node "$ROOT/engine/src/main.mjs" >> "$DATA/engine.log" 2>&1 &
+  i=0
+  while [ ! -S "$SOCK" ] && [ $i -lt 50 ]; do
+    sleep 0.1
+    i=$((i + 1))
+  done
+}
+
+case "${1:-status}" in
+  start)
+    if [ -S "$SOCK" ]; then echo "引擎已在运行"; exit 0; fi
+    start_engine
+    echo "引擎已启动：$SOCK"
+    exit 0
+    ;;
+  stop)
+    node "$ROOT/engine/src/cli.mjs" stop
+    exit 0
+    ;;
+esac
+
+if [ ! -S "$SOCK" ]; then
+  start_engine
+fi
+
+exec node "$ROOT/engine/src/cli.mjs" "$@"

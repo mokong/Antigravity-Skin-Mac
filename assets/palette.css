@@ -1,0 +1,60 @@
+body.theme-standalone {
+  --skin-paper: color-mix(in srgb, var(--skin-base) 55%, var(--skin-panel-alt));
+  --skin-shell: color-mix(in srgb, var(--skin-panel) 85%, var(--skin-base));
+  --skin-shell-border: color-mix(in srgb, var(--skin-line) 70%, var(--skin-shell));
+  --skin-composer: color-mix(in srgb, var(--skin-panel-alt) 34%, var(--skin-shell));
+  --skin-glass: color-mix(in srgb, var(--skin-composer) 93%, transparent);
+  --skin-message: color-mix(in srgb, var(--skin-paper) 96%, transparent);
+  --skin-popover: color-mix(in srgb, var(--skin-shell) 68%, transparent);
+  --skin-action: color-mix(in srgb, var(--skin-accent) 80%, var(--skin-ink));
+  --skin-action-text: var(--skin-contrast);
+  --skin-wash: linear-gradient(103deg,
+    color-mix(in srgb, var(--skin-base) 32%, transparent),
+    color-mix(in srgb, var(--skin-base) 18%, transparent) 44%,
+    color-mix(in srgb, var(--skin-base) 6%, transparent) 81%);
+  --background: var(--skin-paper);
+  --foreground: var(--skin-ink);
+  --editor: var(--skin-paper);
+  --sidebar: var(--skin-shell);
+  --sidebar-muted: color-mix(in srgb, var(--skin-panel-alt) 65%, var(--skin-shell));
+  --sidebar-secondary: color-mix(in srgb, var(--skin-secondary) 23%, var(--skin-shell));
+  --primary: var(--skin-action);
+  --primary-foreground: var(--skin-action-text);
+  --cta: var(--skin-action);
+  --cta-foreground: var(--skin-action-text);
+  --link: color-mix(in srgb, var(--skin-highlight) 78%, var(--skin-ink));
+  --muted: var(--skin-composer);
+  --muted-foreground: color-mix(in srgb, var(--skin-muted) 77%, var(--skin-ink));
+  --placeholder: var(--muted-foreground);
+  --secondary: color-mix(in srgb, var(--skin-secondary) 17%, var(--skin-paper));
+  --secondary-foreground: var(--skin-ink);
+  --card: var(--skin-shell);
+  --card-border: var(--skin-shell-border);
+  --border: var(--skin-shell-border);
+  --shell: var(--skin-paper);
+  --glass: var(--skin-glass);
+  --glass-background: var(--skin-glass);
+  --glass-border: var(--skin-shell-border);
+  --code-foreground: var(--skin-ink);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-editor: var(--editor);
+  --color-shell: var(--shell);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-secondary: var(--sidebar-secondary);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-cta: var(--cta);
+  --color-cta-foreground: var(--cta-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-link: var(--link);
+  --color-placeholder: var(--placeholder);
+  --color-selection-background: color-mix(in srgb, var(--skin-accent-alt) 32%, var(--skin-paper));
+}

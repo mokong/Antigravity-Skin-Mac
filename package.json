@@ -1,0 +1,17 @@
+{
+  "name": "antigravity-skin-mac",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "engine": "node engine/src/main.mjs",
+    "cli": "node engine/src/cli.mjs",
+    "assets": "node scripts/prepare-assets.mjs",
+    "host": "bash scripts/build-host.sh",
+    "install": "bash scripts/install-macos.sh",
+    "uninstall": "bash scripts/uninstall-macos.sh"
+  }
+}

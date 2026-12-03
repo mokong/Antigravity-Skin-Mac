@@ -1,0 +1,6 @@
+body.theme-standalone {
+  color: var(--foreground) !important;
+  background: var(--skin-wash) fixed,
+    var(--skin-wallpaper, none) var(--skin-focus-x) var(--skin-focus-y) / cover no-repeat fixed,
+    var(--skin-base) !important;
+}
